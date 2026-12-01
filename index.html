@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MazeLab — Controls Study</title>
+<style>
+:root{--bg:#0b1220;--panel:#131f33;--panel2:#192942;--line:#2b3d58;--ink:#eef5ff;--muted:#aec1dc;--gold:#ffbf61;--cyan:#63e1da;--green:#68e6a1;--red:#ff9e9e}*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#1a2e4a 0%,var(--bg) 65%);color:var(--ink);font:16px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}main{max-width:1150px;margin:auto;padding:22px 18px 32px}header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px}h1{font-size:clamp(28px,4vw,40px);line-height:1;margin:0;font-weight:850;letter-spacing:-1.2px}header p{margin:7px 0 0;color:var(--muted)}.chip{border:1px solid #46627d;background:#17283c;border-radius:30px;padding:8px 12px;color:#bfdfef;font-size:12px;font-weight:700;white-space:nowrap}.layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(280px,.85fr);gap:18px}.card{border:1px solid var(--line);background:linear-gradient(145deg,#14233a,#101b2e);border-radius:18px;padding:18px;box-shadow:0 15px 35px #0002}.card h2{font-size:18px;margin:0 0 12px}.sub{color:var(--muted);font-size:13px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:12px 0}.stat{background:#0c182a;border:1px solid var(--line);border-radius:12px;text-align:center;padding:11px 5px}.stat strong{display:block;font-size:24px;font-variant-numeric:tabular-nums}.stat span{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.7px}canvas{display:block;width:100%;height:auto;max-width:625px;aspect-ratio:1/1;background:#0c182a;border-radius:12px;border:1px solid #344765;touch-action:none;margin:auto}.legend{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:12px 0 0;color:var(--muted);font-size:12px}.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}.row{display:flex;gap:8px;flex-wrap:wrap}button,select,input{font:inherit}button{cursor:pointer;border:1px solid #49607b;background:#243851;color:var(--ink);border-radius:11px;padding:10px 13px;font-weight:700}button:hover:not(:disabled){background:#34506f}button:disabled{opacity:.45;cursor:not-allowed}.primary{background:#ffbf61;color:#172033;border-color:#ffdc9d}.primary:hover:not(:disabled){background:#ffd591}.ghost{background:transparent}.danger{border-color:#86545b;color:#ffc2c8}.full{width:100%}label{display:block;color:#d2e1f5;font-size:13px;font-weight:700;margin-bottom:6px}input,select{width:100%;border:1px solid #415976;background:#0d192b;color:white;border-radius:10px;padding:11px 12px;min-width:0}input::placeholder{color:#7990ac}.field{margin-bottom:12px}.modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-bottom:12px}.modes button{font-size:12px;padding:11px 5px}.modes button.selected{border-color:var(--cyan);background:#194249;color:#b6fffa}.instructions{background:#0c1829;border:1px solid var(--line);padding:12px;border-radius:12px;margin:12px 0;font-size:13px;color:#d4e7f4;min-height:66px}.muted{color:var(--muted)}.controls{min-height:190px;margin:18px auto 0;display:flex;align-items:center;justify-content:center}.hide{display:none!important}.dpad{display:grid;grid-template-columns:repeat(3,60px);grid-template-rows:repeat(3,55px);gap:5px;touch-action:none;user-select:none}.dpad button{font-size:27px;padding:0;touch-action:none}.dpad .up{grid-column:2;grid-row:1}.dpad .left{grid-column:1;grid-row:2}.dpad .down{grid-column:2;grid-row:2}.dpad .right{grid-column:3;grid-row:2}.joy{width:175px;height:175px;background:radial-gradient(circle,#223953 0%,#101e32 70%);border:2px solid #5f809c;border-radius:50%;position:relative;touch-action:none;user-select:none}.joy:after{content:"";position:absolute;inset:24px;border-radius:50%;border:1px dashed #56718b;pointer-events:none}.knob{position:absolute;width:66px;height:66px;left:calc(50% - 33px);top:calc(50% - 33px);border-radius:50%;background:linear-gradient(140deg,#78ede1,#328f9d);box-shadow:0 5px 15px #0008;pointer-events:none;transform:translate(0px,0px)}.kbd{border:1px solid #3a5878;border-radius:9px;padding:10px;display:inline-block;background:#223650;margin:4px;font-size:14px;font-weight:800}.kbd-info{text-align:center}.notice{background:#223d37;border:1px solid #397c61;color:#baf7d0;padding:10px 12px;border-radius:12px;margin-top:12px;font-size:13px}.warning{background:#402b2b;border-color:#814848;color:#ffd5d5}table{width:100%;border-collapse:collapse;font-size:12px;margin-top:8px}td,th{border-bottom:1px solid var(--line);text-align:left;padding:9px 5px}td{color:#d4e4f7}th{color:#9fb8d7}.results{margin-top:18px}.results p{margin:6px 0}.footer{color:#849db9;font-size:12px;margin-top:14px}.pill{color:var(--green);font-weight:700}#announce{min-height:22px;font-size:14px;font-weight:700;color:var(--gold)}@media(max-width:790px){.layout{grid-template-columns:1fr}header{align-items:flex-start}.card{padding:14px}.chip{display:none}.controls{min-height:175px}}@media(max-width:430px){.modes button{font-size:11px}main{padding:12px 10px 24px}.stat strong{font-size:21px}}
+#announce{max-width:220px;text-align:right}#maze{background:#070e1a}.lava-note{color:#ffb5a5;font-size:12px;margin:6px 0 0}.stat strong{font-size:22px}
+</style>
+</head>
+<body><main>
+<header><div><h1>🧩 Maze<span style="color:var(--cyan)">Lab</span></h1><p>Escape a tougher maze before the rapidly rising lava! Three controls. Which feels best?</p></div><div class="chip">CS491 · HCI FINAL PROJECT</div></header>
+<div class="layout"><section class="card"><div class="row" style="align-items:center;justify-content:space-between"><h2 style="margin:0">The Maze</h2><span id="announce" role="status">Ready to play</span></div><div class="stats"><div class="stat"><strong id="clock">00:00.0</strong><span>Time</span></div><div class="stat"><strong id="bumps">0</strong><span>Wall bumps</span></div><div class="stat"><strong id="steps">0</strong><span>Distance (cells)</span></div></div>
+<canvas id="maze" width="660" height="660" aria-label="Maze board. Move the blue player through the corridors to the gold exit before spreading lava fills the passages."></canvas><div class="legend"><span><i class="dot" style="background:#61e3d2"></i>Player</span><span><i class="dot" style="background:#67e7a4"></i>Start</span><span><i class="dot" style="background:#ffbf61"></i>Exit</span><span><i class="dot" style="background:#e44a25"></i>Lava walls</span><span><i class="dot" style="background:#ff9d19"></i>Rising lava</span></div>
+<div class="controls"><div id="keyboard-control" class="kbd-info"><div><span class="kbd">W</span><br><span class="kbd">A</span><span class="kbd">S</span><span class="kbd">D</span></div><div class="sub">or use arrow keys</div></div><div id="dpad-control" class="dpad hide"><button class="up" data-direction="up" aria-label="Up">↑</button><button class="left" data-direction="left" aria-label="Left">←</button><button class="down" data-direction="down" aria-label="Down">↓</button><button class="right" data-direction="right" aria-label="Right">→</button></div><div id="joystick-control" class="joy hide" role="img" aria-label="Drag virtual joystick to move"><div class="knob" id="knob"></div></div></div></section>
+<section class="card"><h2>Study setup</h2><p class="sub" style="margin-top:-5px">Enter a participant ID, choose a control, and start a run. Repeat with each control.</p><div class="field"><label for="participant">Participant ID (avoid full names)</label><input id="participant" placeholder="e.g., P1" maxlength="35" value="P1" autocomplete="off"></div><div class="field"><label for="experience">Gaming experience</label><select id="experience"><option value="Occasional">Occasional</option><option value="Rarely/Never">Rarely / Never</option><option value="Regular">Regular</option></select></div><label>Choose a control</label><div class="modes"><button id="mode-keyboard" class="selected" data-mode="keyboard">⌨️ Keyboard</button><button id="mode-joystick" data-mode="joystick">🕹️ Joystick</button><button id="mode-dpad" data-mode="dpad">✣ Buttons</button></div><div class="instructions" id="instructions">Hold WASD or arrow keys for smooth movement. Reach the gold exit before lava spreads from the entrance and fills the corridors.</div><div class="field"><label style="display:flex;align-items:center;gap:9px;cursor:pointer"><input id="lava-enabled" type="checkbox" checked style="width:18px;height:18px;margin:0;accent-color:#ff7650"> Enable rising lava (3-second head start after first movement)</label><p class="sub" style="margin:5px 0 0">Lava advances from START toward EXIT, filling reachable passages without following the player. Keep the setting identical for every test run.</p></div>
+<div class="row"><button id="start" class="primary" style="flex:1">▶ Start run</button><button id="reset">↺ Reset</button></div><div class="notice hide" id="finished"></div><p class="sub">After pressing Start run, the timer and lava countdown begin with your first movement and stop at the exit. A wall bump counts when you try to push through a wall. Smooth distance traveled is tracked. Results are saved when you escape or are overtaken by rising lava.</p><p class="sub"><strong>Fair testing tip:</strong> Rotate the order of controls across participants (e.g., P1: keyboard → joystick → buttons; P2: joystick → buttons → keyboard). Use the same maze and the same lava setting for every run. Alternate the control order.</p>
+<h2 style="margin-top:20px">After each run</h2><div class="field"><label for="ease">Ease of use (1 = difficult, 5 = easy)</label><select id="ease"><option value="">Select rating</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div><div class="field"><label for="comfort">Comfort (1 = uncomfortable, 5 = comfortable)</label><select id="comfort"><option value="">Select rating</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div><div class="field"><label for="notes">Short observation / participant comment (optional)</label><input id="notes" placeholder="e.g., joystick felt less precise" maxlength="250"></div><button id="save-rating" class="full">Save ratings for completed run</button><div class="footer">No personal details are required. Export your CSV before closing or refreshing this page. Each finished run is logged.</div></section></div>
+<section class="card results"><div class="row" style="justify-content:space-between;align-items:center"><div><h2 style="margin:0">Study results</h2><p class="sub" id="count">0 completed runs</p></div><div class="row"><button id="export" class="primary">↓ Export CSV</button><button id="clear" class="danger">Clear results</button></div></div><div style="overflow-x:auto"><table><thead><tr><th>Participant</th><th>Control</th><th>Time</th><th>Bumps</th><th>Distance</th><th>Ease</th><th>Comfort</th><th>Outcome</th></tr></thead><tbody id="result-rows"><tr><td colspan="8" class="muted">Finish a run to see the results here.</td></tr></tbody></table></div><p class="footer">Study note: This is a small, convenience-sample usability study. Avoid making general claims about all gamers or age groups. Ask permission before collecting responses; consult your instructor about including your 17-year-old participant.</p></section>
+</main>
+<script>
+(()=>{'use strict';
+const grid=[
+'###############',
+'#.....#.......#',
+'#####.#######.#',
+'#.#...#.....#.#',
+'#.#.###.###.#.#',
+'#...#...#.#.#.#',
+'#.#####.#.#.#.#',
+'#.#.....#.#.#.#',
+'#.###.###.#.#.#',
+'#.....#.....#.#',
+'#####.#.#####.#',
+'#.....#.#...#.#',
+'#.###.#.#.#.#.#',
+'#...#.....#...#',
+'###############'];
+const N=grid.length, START={x:1.5,y:1.5}, EXIT={x:13.5,y:13.5};
+const $=id=>document.getElementById(id),cv=$('maze'),ctx=cv.getContext('2d'),CELL=cv.width/N;
+const modes={keyboard:'Keyboard',joystick:'Joystick',dpad:'Buttons'};
+const results=[],keysDown=new Set();
+let player={...START},mode='keyboard',running=false,completed=false,outcome='',elapsed=0,startedAt=null,lastFrame=0;
+let bumps=0,distance=0,lastBump=0,latestIndex=null,lavaActive=false,lavaSetting=true,lavaDepth=-1;
+let padVector={x:0,y:0},joyVector={x:0,y:0},padPointer=null,joyPointer=null;
+const PLAYER_SPEED=3.65,PLAYER_R=.21,HEAD_START_MS=3000,LAVA_SECONDS_PER_CELL=0.24;
+const valid=grid.every(r=>r.length===N), open=(x,y)=>grid[y]?.[x]==='.';
+if(!valid)throw Error('Maze dimensions incorrect');
+function pathfind(from,to){
+ const sx=Math.floor(from.x),sy=Math.floor(from.y),tx=Math.floor(to.x),ty=Math.floor(to.y),q=[[sx,sy]],seen=new Set([sx+','+sy]),parent=new Map();
+ for(let i=0;i<q.length;i++){
+  let [x,y]=q[i];if(x===tx&&y===ty){let out=[[x+.5,y+.5]],k=x+','+y;while(parent.has(k)){let p=parent.get(k);out.push([p[0]+.5,p[1]+.5]);k=p[0]+','+p[1];}return out.reverse();}
+  for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){let nx=x+dx,ny=y+dy,k=nx+','+ny;if(open(nx,ny)&&!seen.has(k)){seen.add(k);parent.set(k,[x,y]);q.push([nx,ny]);}}
+ }return [];
+}
+if(!pathfind(START,EXIT).length)throw Error('Maze route unreachable');
+// A fixed breadth-first flood front spreads from the start, independent of player movement.
+const floodSteps=Array.from({length:N},()=>Array(N).fill(Infinity));
+(function buildFlood(){const q=[[Math.floor(START.x),Math.floor(START.y)]];floodSteps[1][1]=0;
+ for(let i=0;i<q.length;i++){const [x,y]=q[i];for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){
+ const nx=x+dx,ny=y+dy;if(open(nx,ny)&&floodSteps[ny][nx]===Infinity){floodSteps[ny][nx]=floodSteps[y][x]+1;q.push([nx,ny]);}
+ }}})();
+function collision(x,y,r){for(let iy=Math.floor(y-r);iy<=Math.floor(y+r);iy++)for(let ix=Math.floor(x-r);ix<=Math.floor(x+r);ix++){
+ if(open(ix,iy))continue;let cx=Math.max(ix,Math.min(x,ix+1)),cy=Math.max(iy,Math.min(y,iy+1));if((cx-x)**2+(cy-y)**2<r*r)return true;
+ }return false;}
+function movedEntity(entity,dx,dy,r,record){
+ const steps=Math.max(1,Math.ceil(Math.hypot(dx,dy)/.065));let travelled=0,blocked=false;
+ for(let i=0;i<steps;i++){let sx=dx/steps,sy=dy/steps,oldx=entity.x,oldy=entity.y;
+  if(!collision(entity.x+sx,entity.y,r))entity.x+=sx;else if(Math.abs(sx)>1e-8)blocked=true;
+  if(!collision(entity.x,entity.y+sy,r))entity.y+=sy;else if(Math.abs(sy)>1e-8)blocked=true;
+  travelled+=Math.hypot(entity.x-oldx,entity.y-oldy);
+ }
+ if(record){distance+=travelled;if(blocked&&performance.now()-lastBump>350){bumps++;lastBump=performance.now();}}return travelled;
+}
+function draw(t=0){
+ let c=CELL;ctx.clearRect(0,0,cv.width,cv.height);ctx.fillStyle='#0b0813';ctx.fillRect(0,0,cv.width,cv.height);
+ for(let y=0;y<N;y++)for(let x=0;x<N;x++){
+  const px=x*c,py=y*c;
+  if(!open(x,y)){
+   // Walls are volcanic stone with glowing cracks. They remain solid barriers.
+   ctx.fillStyle='#581d23';ctx.fillRect(px,py,c,c);
+   ctx.fillStyle='#c53a23';ctx.fillRect(px+2,py+2,c-4,5);
+   ctx.fillStyle='#fb8a27';ctx.fillRect(px+5,py+5,c-10,2);
+   ctx.fillStyle='#7e2a24';ctx.fillRect(px+3,py+c*.63,c-6,c*.13);
+  }else{
+   ctx.fillStyle='#161c30';ctx.fillRect(px,py,c,c);
+   ctx.fillStyle='#26304a';ctx.fillRect(px+c*.47,py+c*.47,2,2);
+   if(lavaSetting&&lavaDepth>=floodSteps[y][x]){
+    let age=Math.max(0,lavaDepth-floodSteps[y][x]),glow=.14*Math.sin(t/220+x*1.1+y*.7);
+    ctx.fillStyle=age<.85?'#f56d21':'#bb321a';ctx.fillRect(px+1,py+1,c-2,c-2);
+    ctx.fillStyle=`rgba(255,185,43,${.30+glow})`;ctx.fillRect(px+4,py+4,c-8,c-8);
+    ctx.fillStyle='#ffcd57';ctx.beginPath();ctx.arc(px+c*(.35+.1*Math.sin(t/320+x)),py+c*.55,c*.095,0,Math.PI*2);ctx.fill();
+   }else if(lavaSetting&&lavaDepth>=floodSteps[y][x]-.65&&lavaDepth>=0){
+    // The approaching orange edge announces which corridor will fill next.
+    ctx.fillStyle='rgba(255,105,30,.40)';ctx.fillRect(px+3,py+3,c-6,c-6);
+   }
+  }
+ }
+ ctx.fillStyle='#1b8261';ctx.fillRect((START.x-.36)*c,(START.y-.36)*c,c*.72,c*.72);
+ ctx.fillStyle='#ffcb4b';ctx.beginPath();ctx.arc(EXIT.x*c,EXIT.y*c,.29*c,0,Math.PI*2);ctx.fill();
+ ctx.textAlign='center';ctx.textBaseline='middle';ctx.font=`bold ${c*.35}px system-ui`;ctx.fillStyle='#2b2308';ctx.fillText('★',EXIT.x*c,EXIT.y*c+1);
+ ctx.save();ctx.shadowColor='#55c8ff';ctx.shadowBlur=12;ctx.beginPath();ctx.arc(player.x*c,player.y*c,c*PLAYER_R,0,Math.PI*2);ctx.fillStyle='#55d8ff';ctx.fill();ctx.lineWidth=2;ctx.strokeStyle='#dcfaff';ctx.stroke();ctx.restore();
+}
+function display(t=performance.now()){
+ let ms=running&&startedAt!==null?t-startedAt:elapsed;ms=Math.max(0,ms);let deci=Math.floor(ms/100),secs=Math.floor(deci/10);$('clock').textContent=String(Math.floor(secs/60)).padStart(2,'0')+':'+String(secs%60).padStart(2,'0')+'.'+deci%10;
+ $('bumps').textContent=bumps;$('steps').textContent=distance.toFixed(1);
+ if(running&&startedAt===null){$('announce').textContent='Move to start the timer and lava countdown';}
+ else if(running&&lavaSetting&&!lavaActive){$('announce').textContent='🌋 Lava in '+Math.max(0,Math.ceil((HEAD_START_MS-ms)/1000))+'s';}
+ else if(running&&lavaSetting){$('announce').textContent='🌋 Lava rising!';}
+}
+function releaseInputs(){keysDown.clear();padVector={x:0,y:0};joyVector={x:0,y:0};padPointer=null;joyPointer=null;$('knob').style.transform='translate(0px,0px)';}
+function reset(){running=false;completed=false;outcome='';releaseInputs();player={...START};startedAt=null;lavaActive=false;lavaDepth=-1;elapsed=0;bumps=0;distance=0;lastBump=0;latestIndex=null;
+ $('announce').textContent='Ready to play';$('finished').classList.add('hide');$('start').disabled=false;$('participant').disabled=false;$('experience').disabled=false;$('lava-enabled').disabled=false;
+ $('ease').value='';$('comfort').value='';$('notes').value='';draw();display();}
+function setMode(next){if(running)return;mode=next;reset();document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('selected',b.dataset.mode===mode));
+ $('keyboard-control').classList.toggle('hide',mode!=='keyboard');$('joystick-control').classList.toggle('hide',mode!=='joystick');$('dpad-control').classList.toggle('hide',mode!=='dpad');
+ $('instructions').textContent=mode==='keyboard'?'Hold WASD or arrow keys to move smoothly, including diagonally. Reach the gold exit.':mode==='joystick'?'Drag and hold the virtual joystick to move smoothly in any direction. Reach the gold exit.':'Hold an on-screen arrow to move smoothly through the maze. Reach the gold exit.';
+}
+function begin(){let id=$('participant').value.trim();if(!id){$('participant').focus();alert('Please enter a participant ID, like P1.');return;}
+ reset();lavaSetting=$('lava-enabled').checked;running=true;startedAt=null;lastFrame=performance.now();$('participant').disabled=true;$('experience').disabled=true;$('lava-enabled').disabled=true;$('start').disabled=true;
+ $('announce').textContent='Move to start the timer and lava countdown';draw();}
+function finish(reason){if(!running)return;elapsed=startedAt===null?0:performance.now()-startedAt;running=false;completed=reason==='escaped';outcome=reason;releaseInputs();
+ let rec={participant:$('participant').value.trim(),experience:$('experience').value,control:mode,timeSeconds:Math.round(elapsed/100)/10,bumps,steps:Math.round(distance*10)/10,ease:'',comfort:'',notes:'',outcome:reason,lavaEnabled:lavaSetting?'yes':'no'};
+ results.push(rec);latestIndex=results.length-1;$('announce').textContent=completed?'✨ Maze completed!':'🌋 Overtaken by lava';
+ $('finished').textContent=(completed?'Escaped! ':'Overtaken by lava! ')+rec.timeSeconds.toFixed(1)+' seconds · '+bumps+' wall bumps. Save ratings, then switch controls.';
+ $('finished').classList.remove('hide');$('finished').classList.toggle('warning',!completed);$('start').disabled=false;$('participant').disabled=false;$('experience').disabled=false;$('lava-enabled').disabled=false;renderResults();display();}
+function playerInput(){if(mode==='keyboard'){
+ let x=Number(keysDown.has('right'))-Number(keysDown.has('left')),y=Number(keysDown.has('down'))-Number(keysDown.has('up'));
+ let mag=Math.hypot(x,y);return mag?{x:x/mag,y:y/mag}:{x:0,y:0};
+ }return mode==='joystick'?joyVector:padVector;}
+function updateLava(t){
+ if(!lavaSetting||startedAt===null)return;
+ const aliveFor=(t-startedAt-HEAD_START_MS)/1000;
+ if(aliveFor<0)return;
+ lavaActive=true;lavaDepth=aliveFor/LAVA_SECONDS_PER_CELL;
+ // Every corridor floods in the same wave pattern, regardless of player position.
+ // Hit detection uses the cell the player currently occupies.
+ const x=Math.floor(player.x),y=Math.floor(player.y);
+ if(floodSteps[y]?.[x]<=lavaDepth)finish('caught');
+}
+function tick(t){let dt=Math.min(.045,Math.max(0,(t-lastFrame)/1000));lastFrame=t;
+ if(running){let v=playerInput(),m=Math.hypot(v.x,v.y);if(m>1)v={x:v.x/m,y:v.y/m};
+ if(m>.001){if(startedAt===null){startedAt=t;lastFrame=t;}movedEntity(player,v.x*PLAYER_SPEED*dt,v.y*PLAYER_SPEED*dt,PLAYER_R,true);}
+ if(Math.hypot(player.x-EXIT.x,player.y-EXIT.y)<.32){finish('escaped');}
+ if(running)updateLava(t);display(t);
+ }draw(t);requestAnimationFrame(tick);}
+const keyDirections={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',w:'up',a:'left',s:'down',d:'right'};
+window.addEventListener('keydown',e=>{const d=keyDirections[e.key]||keyDirections[e.key.toLowerCase?.()];if(!d||mode!=='keyboard'||!running)return;
+ if(['INPUT','SELECT','TEXTAREA'].includes(document.activeElement?.tagName))return;e.preventDefault();keysDown.add(d);});
+window.addEventListener('keyup',e=>{let d=keyDirections[e.key]||keyDirections[e.key.toLowerCase?.()];if(d)keysDown.delete(d);});
+window.addEventListener('blur',releaseInputs);
+let padButton=null;const directions={up:{x:0,y:-1},down:{x:0,y:1},left:{x:-1,y:0},right:{x:1,y:0}};
+document.querySelectorAll('[data-direction]').forEach(b=>{
+ b.addEventListener('pointerdown',e=>{e.preventDefault();if(mode!=='dpad'||!running)return;padPointer=e.pointerId;padButton=b;b.setPointerCapture(e.pointerId);padVector=directions[b.dataset.direction];});
+ const end=e=>{if(padPointer===e.pointerId){padPointer=null;padVector={x:0,y:0};padButton=null;}};
+ b.addEventListener('pointerup',end);b.addEventListener('pointercancel',end);b.addEventListener('lostpointercapture',end);
+});
+const joy=$('joystick-control'),knob=$('knob');function updateJoy(e){if(mode!=='joystick'||!running||joyPointer!==e.pointerId)return;
+ const r=joy.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2,len=Math.hypot(x,y),rad=r.width*.31;
+ let strength=Math.min(1,len/rad),ux=len?x/len:0,uy=len?y/len:0;
+ knob.style.transform=`translate(${ux*strength*rad}px,${uy*strength*rad}px)`;
+ joyVector=len<12?{x:0,y:0}:{x:ux*strength,y:uy*strength};}
+joy.addEventListener('pointerdown',e=>{e.preventDefault();if(mode!=='joystick'||!running)return;joyPointer=e.pointerId;joy.setPointerCapture(e.pointerId);updateJoy(e);});
+joy.addEventListener('pointermove',updateJoy);const endJoy=e=>{if(joyPointer===e.pointerId){joyPointer=null;joyVector={x:0,y:0};knob.style.transform='translate(0px,0px)';}};
+joy.addEventListener('pointerup',endJoy);joy.addEventListener('pointercancel',endJoy);joy.addEventListener('lostpointercapture',endJoy);
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function renderResults(){$('count').textContent=results.length+' recorded run'+(results.length===1?'':'s');
+ $('result-rows').innerHTML=results.length?results.map(r=>`<tr><td>${esc(r.participant)}</td><td>${modes[r.control]}</td><td>${r.timeSeconds.toFixed(1)}s</td><td>${r.bumps}</td><td>${r.steps}</td><td>${r.ease||'—'}</td><td>${r.comfort||'—'}</td><td>${r.outcome==='escaped'?'Escaped':'Overtaken'}</td></tr>`).join(''):'<tr><td colspan="8" class="muted">Finish a run to see the results here.</td></tr>';}
+function saveRatings(){if(latestIndex===null||!results[latestIndex]){alert('Complete a run or get caught before saving ratings.');return;}
+ results[latestIndex].ease=$('ease').value;results[latestIndex].comfort=$('comfort').value;results[latestIndex].notes=$('notes').value.trim();
+ $('finished').textContent='Ratings saved for '+results[latestIndex].participant+' ('+results[latestIndex].control+'). You can now try the next control.';$('finished').classList.remove('hide');renderResults();}
+function exportCSV(){if(!results.length){alert('Finish at least one run before exporting.');return;}
+ const cols=['participant','experience','control','timeSeconds','bumps','steps','outcome','lavaEnabled','ease','comfort','notes'];
+ const cell=v=>'"'+String(v??'').replace(/"/g,'""')+'"';const csv=[cols.join(','),...results.map(r=>cols.map(k=>cell(r[k])).join(','))].join('\r\n');
+ const blob=new Blob([String.fromCharCode(0xFEFF)+csv],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='mazelab-study-results.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);}
+document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.mode)));
+$('lava-enabled').addEventListener('change',()=>{if(!running){lavaSetting=$('lava-enabled').checked;reset();}});
+$('start').addEventListener('click',begin);$('reset').addEventListener('click',reset);$('save-rating').addEventListener('click',saveRatings);$('export').addEventListener('click',exportCSV);
+$('clear').addEventListener('click',()=>{if(results.length&&confirm('Delete all results from this session? Export CSV first if you want to keep them.')){results.length=0;latestIndex=null;renderResults();}});
+window.addEventListener('beforeunload',e=>{if(results.length){e.preventDefault();e.returnValue='';}});
+setMode('keyboard');lastFrame=performance.now();requestAnimationFrame(tick);
+})();
+</script></body></html>
